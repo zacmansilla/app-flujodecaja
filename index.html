@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Flujo de Caja Anual</title>
+  <!-- Enlace al archivo CSS local --> 
+    <link rel="stylesheet" href="style.css">
+  <!-- Librerías externas vía CDN: Chart.js y jsPDF -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
+    <script src="https://cloudflare.com"></script>
+</head>
+<body>
+
+    <div class="contenedor">
+    <h1>Flujo de Caja Anual</h1>
+    <p class="descripcion">Ingresa los ingresos y egresos de cada mes para analizar la rentabilidad, tendencia acumulada y exportar el reporte.</p>
+
+    <form id="formulario-flujo">
+        <div class="tabla-encabezado">
+        <span>Mes</span>
+        <span>Ingresos ($)</span>
+        <span>Egresos ($)</span>
+        </div>
+
+        <div id="contenedor-meses"></div>
+
+        <div class="acciones">
+        <button type="submit" class="btn-calcular">Analizar Flujo</button>
+        <button type="button" class="btn-prueba" id="btn-prueba">Cargar Ejemplo</button>
+        <button type="button" class="btn-limpiar" id="btn-limpiar">Limpiar</button>
+        </div>
+    </form>
+
+    <!-- Diagnóstico -->
+    <div id="caja-resultado" class="resultado">
+          <h3 id="titulo-resultado"></h3>
+        <p id="mensaje-resultado"></p>
+        <div class="detalle-totales">
+        <span id="total-ingresos"></span>
+        <span id="total-egresos"></span>
+        <span id="balance-neto"></span>
+        </div>
+    </div>
+
+    <!-- Gráfico mixto -->
+    <div id="contenedor-grafico" class="contenedor-grafico">
+        <canvas id="grafico-flujo"></canvas>
+      
+      <!-- Botones de exportación -->
+        <div class="acciones-exportar">
+        <button type="button" class="btn-csv" id="btn-csv">📊 Exportar a CSV (Excel)</button>
+        <button type="button" class="btn-pdf" id="btn-pdf">📄 Exportar a PDF</button>
+        </div>
+    </div>
+    </div>
+
+  <!-- Enlace al archivo JavaScript local -->
+    <script src="app.js"></script>
+</body>
+</html>
